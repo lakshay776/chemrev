@@ -1,0 +1,462 @@
+<title>ICSE Chemistry Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, friendly study sheet for a stressed student; nothing extra.
+   IDEA: a school lab notebook: chapter cards, big formula boxes, a test you tap.
+   PICTURE: the tappable quiz and the large formula cards are the picture.
+   COLOUR and TYPE: white, cobalt blue, one amber accent for formulas; Figtree.
+   LAYOUT: one column, max 760px, two tabs (Revise / Quiz), big tap targets. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0e17);--card:light-dark(#f4f6fd,#151a2a);--ink:light-dark(#111522,#e9ecf6);
+--mute:light-dark(#596079,#9aa3bd);--line:light-dark(#dfe3f0,#262d44);--blue:light-dark(#1240e0,#7d9bff);
+--amb:light-dark(#fff4d6,#2b2410);--ambline:light-dark(#f0b400,#a77d00);--th:light-dark(#e8edff,#1c2440);
+--ok:light-dark(#e3f6ea,#123322);--okline:light-dark(#1d9a55,#4cc983);--bad:light-dark(#fde7e7,#3a1717);--badline:light-dark(#d33a3a,#f07a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 80px}
+header{padding:28px 0 8px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.08;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);margin:0}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--blue);background:transparent;color:var(--blue);font:600 17px Figtree,sans-serif;cursor:pointer}
+.tabs button.on{background:var(--blue);color:var(--bg)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ambline);outline-offset:2px}
+details{background:var(--card);border-radius:14px;margin:12px 0;border:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 18px;font-weight:800;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:56px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--blue)}
+details[open] summary::after{content:"\2212"}
+.body{padding:0 18px 18px}
+.body h3{font-size:16px;margin:18px 0 6px;color:var(--blue)}
+.body p{margin:8px 0}
+ul,ol{padding-left:20px;margin:8px 0}li{margin:4px 0}
+.tip{background:var(--bg);border-left:4px solid var(--blue);padding:10px 12px;border-radius:8px;margin:10px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0;background:var(--bg);border-radius:8px}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--th)}
+.f{background:var(--amb);border:2px solid var(--ambline);border-radius:14px;padding:14px 16px;margin:14px 0}
+.f .eq{font-size:clamp(24px,6vw,32px);font-weight:800;text-align:center;margin:4px 0 10px;line-height:1.2}
+.f .eq small{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-top:4px}
+.f dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}
+.f dt{font-weight:800}.f dd{margin:0}
+/* quiz */
+.bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 73px);z-index:4;background:var(--bg);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+.score{font-weight:800;font-size:18px;margin-right:auto}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.chip.on{border-color:var(--blue);color:var(--blue);background:var(--th)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.q .n{font-size:13px;color:var(--mute);font-weight:600}
+.q .t{font-weight:600;font-size:17px;margin:4px 0 10px}
+.opt{display:block;width:100%;text-align:left;min-height:48px;margin:8px 0;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px Figtree,sans-serif;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok);border-color:var(--okline);font-weight:600}
+.opt.bad{background:var(--bad);border-color:var(--badline)}
+.why{margin-top:8px;font-size:15px;padding:10px 12px;border-radius:8px;background:var(--bg)}
+.reset{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:var(--blue);color:var(--bg);font:600 15px Figtree,sans-serif;cursor:pointer}
+.done{text-align:center;font-size:20px;font-weight:800;padding:20px;background:var(--amb);border-radius:14px;margin:16px 0}
+[hidden]{display:none!important}
+.d{margin:10px 0;padding:10px 12px;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.d b:first-child{display:block;color:var(--blue);font-size:15px}
+.d u{text-decoration:none;background:var(--amb);border-bottom:2px solid var(--ambline);font-weight:600}
+.k{font-size:15px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.opt{transition:background .15s,border-color .15s}}
+</style>
+
+<div class="wrap">
+<header>
+<h1>ICSE Class 10 Chemistry: quick revision</h1>
+<p class="sub">All chapters, matched to the 2026–27 syllabus and the 2024–2026 board papers. Tap a chapter to open it, then take the 50-question test.</p>
+</header>
+<nav class="tabs">
+<button id="tRev" class="on">Revise</button>
+<button id="tQuiz">Quiz (50 MCQs)</button>
+</nav>
+<main id="rev"></main>
+<main id="quiz" hidden>
+<div class="bar">
+<span class="score" id="score">0 / 0 correct</span>
+<button class="chip on" data-l="all">All</button>
+<button class="chip" data-l="Basic">Basic</button>
+<button class="chip" data-l="Medium">Medium</button>
+<button class="chip" data-l="Hard">Hard</button>
+<button class="reset" id="reset">Restart</button>
+</div>
+<div id="qs"></div>
+<div class="done" id="done" hidden></div>
+</main>
+</div>
+
+<script>
+{
+const F=(eq,note,terms)=>`<div class="f"><div class="eq">${eq}${note?`<small>${note}</small>`:''}</div><dl>${terms.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`;
+const D=a=>a.map(([t,d])=>`<div class="d"><b>${t}</b>${d}</div>`).join('');
+const T=(h,rows)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+
+const chapters=[
+{t:"How to use this (2 hours)",open:true,b:`
+<p>Learn the tables, formulas and equations. ICSE asks the same types of questions every year. Do Section A (40 marks) first in the exam: it's the easiest marks.</p>
+${T(["Time","Do this"],[["0:00–0:10","Ch 1 + Ch 2"],["0:10–0:30","Ch 3 (salt methods + NaOH/NH4OH table)"],["0:30–0:50","Ch 4 (formulas + empirical formula)"],["0:50–1:05","Ch 5 + Ch 6"],["1:05–1:30","Ch 7 (HCl, NH3, HNO3, H2SO4)"],["1:30–1:40","Ch 8"],["1:40–1:50","Definitions + Give reasons + Observations"],["1:50–2:00","Take the quiz"]])}
+<div class="tip">If you can write the <b>equation</b> and the <b>colour / observation</b>, you get the marks.</div>`},
+
+{t:"Ch 1 · Periodic properties",b:`
+<p>Most common question: "arrange in increasing order of…". Learn this one table.</p>
+${T(["Property","Across a period →","Down a group ↓"],[["Atomic size","Decreases","Increases"],["Ionisation potential","Increases","Decreases"],["Electron affinity","Increases","Decreases"],["Electronegativity","Increases","Decreases"],["Metallic character","Decreases","Increases"],["Non-metallic character","Increases","Decreases"],["Reducing power (metals)","Decreases","Increases"]])}
+<div class="tip"><b>Trick:</b> atomic size and metallic character go one way; everything else goes the opposite way.</div>
+<ul><li>Across a period, size decreases: <b>nuclear charge increases</b> and pulls electrons closer.</li>
+<li>Down a group, size increases: a <b>new shell is added</b>.</li>
+<li>Most electronegative: <b>Fluorine</b>. Highest ionisation potential: <b>Helium</b>.</li>
+<li>Highest electron affinity: <b>Chlorine</b> (not F: F is so small that the added electron is repelled). Asked in 2024.</li>
+<li>Noble gases have zero electron affinity and do not react: <b>outermost shell completely filled</b>.</li>
+<li>Group 1 = alkali metals (most reactive metals). Group 17 = halogens. Group 18 = noble gases.</li>
+<li>Period number = number of shells. Groups 1, 2 = valence electrons; groups 13–17 = valence electrons + 10.</li></ul>`},
+
+{t:"Ch 2 · Chemical bonding",b:`
+${T(["","Ionic","Covalent","Coordinate"],[["How","Electrons <b>transferred</b> (metal → non-metal)","Electrons <b>shared</b>","Shared pair from <b>one atom only</b> (lone pair)"],["Examples","NaCl, MgCl2, CaO","H2, Cl2, O2, N2, HCl, CH4, H2O, NH3, CCl4","H3O+, NH4+"],["Melting point","High","Low","–"],["Conducts","When molten or dissolved","No (polar ones like HCl conduct in water)","–"],["Soluble in","Water","Organic solvents","–"]])}
+<ul><li>O2 = double bond, N2 = triple bond, H2, Cl2, HCl = single bond.</li>
+<li><b>Polar covalent:</b> HCl, H2O, NH3 (shared pair pulled to the more electronegative atom). <b>Non-polar:</b> H2, Cl2, CH4, CCl4.</li>
+<li><b>Lone pairs:</b> NH3 has 1, H2O has 2, CH4 has 0.</li>
+<li>NH3 + H+ → NH4+ (3 covalent + 1 coordinate). H2O + H+ → H3O+ (2 covalent + 1 coordinate).</li>
+<li><b>OIL RIG:</b> Oxidation Is Loss, Reduction Is Gain (of electrons).</li></ul>
+<div class="tip">In dot diagrams use dots for one atom and crosses for the other; put shared pairs between the atoms. Show the lone pairs.</div>`},
+
+{t:"Ch 3 · Acids, bases, salts + analytical chemistry",b:`
+<ul><li><b>Acid</b> gives H3O+ in water. <b>Alkali</b> = base that dissolves in water.</li>
+<li><b>Basicity:</b> HCl, HNO3, CH3COOH = 1; H2SO4 = 2; H3PO4 = 3. <b>Acidity</b> of a base: NaOH = 1, Ca(OH)2 = 2.</li>
+<li><b>Acid salt</b> still has H: NaHSO4, NaHCO3. <b>Normal salt:</b> Na2SO4. <b>Basic salt:</b> Pb(OH)Cl.</li>
+<li><b>Strong acids:</b> HCl, HNO3, H2SO4. <b>Weak:</b> CH3COOH, H2CO3.</li></ul>
+${F("pH &lt; 7 &nbsp;|&nbsp; 7 &nbsp;|&nbsp; &gt; 7","pH scale runs from 0 to 14",[["pH < 7","Acidic (lower = stronger acid)"],["pH = 7","Neutral (pure water)"],["pH > 7","Basic / alkaline (higher = stronger alkali)"]])}
+<h3>Which method to make a salt</h3>
+${T(["Method","For","Example"],[["Titration (neutralisation)","Soluble salts of Na, K, NH4","NaOH + HCl → NaCl + H2O"],["Precipitation","Insoluble salts","Pb(NO3)2 + 2NaCl → PbCl2↓ + 2NaNO3"],["Direct combination","Two elements","2Fe + 3Cl2 → 2FeCl3"],["Metal + dil. acid","Zn, Mg, Fe","Zn + H2SO4 → ZnSO4 + H2"],["Insoluble base + acid","CuSO4, ZnSO4","CuO + H2SO4 → CuSO4 + H2O"],["Carbonate + acid","CuSO4, CaCl2","CuCO3 + H2SO4 → CuSO4 + H2O + CO2"]])}
+<p><b>Insoluble salts:</b> PbCl2, PbSO4, BaSO4, CaSO4 (sparingly), AgCl, CaCO3, PbCO3.</p>
+<h3>NaOH and NH4OH test (very high scoring)</h3>
+${T(["Ion","NaOH","Excess NaOH","NH4OH","Excess NH4OH"],[["Ca2+","White ppt (milky)","Insoluble","No ppt","–"],["Fe2+","Dirty green","Insoluble","Dirty green","Insoluble"],["Fe3+","Reddish brown","Insoluble","Reddish brown","Insoluble"],["Cu2+","Pale blue","Insoluble","Pale blue","<b>Deep inky blue solution</b>"],["Zn2+","White gelatinous","<b>Dissolves</b> (colourless)","White gelatinous","<b>Dissolves</b> (colourless)"],["Pb2+","White chalky","<b>Dissolves</b> (colourless)","White chalky","Insoluble"]])}
+<p><b>NH4+ test:</b> warm with NaOH → NH3 gas (pungent smell, moist red litmus → blue).</p>
+<h3>Amphoteric: Zn, Al, Pb and their oxides / hydroxides</h3>
+<p>They react with <b>both acids and alkalis</b> (2024 asked "amphoteric hydroxide" → Al(OH)3).</p>
+<ul><li>Zn + 2NaOH → Na2ZnO2 + H2 &nbsp;·&nbsp; ZnO + 2NaOH → Na2ZnO2 + H2O</li><li>2Al + 2NaOH + 2H2O → 2NaAlO2 + 3H2 &nbsp;·&nbsp; Al2O3 + 2NaOH → 2NaAlO2 + H2O</li><li>Pb + 2NaOH → Na2PbO2 + H2 &nbsp;·&nbsp; PbO + 2NaOH → Na2PbO2 + H2O</li><li>Zn(OH)2 + 2NaOH → Na2ZnO2 + 2H2O</li></ul>
+<div class="tip"><b>Zn2+ vs Pb2+:</b> add excess NH4OH. Zn ppt dissolves, Pb ppt doesn't. (Both dissolve in excess NaOH, so NaOH can't tell them apart.)</div>`},
+
+{t:"Ch 4 · Mole concept & stoichiometry",b:`
+<p><b>Gay-Lussac's law:</b> gases react in simple whole-number volume ratios (same T, P). 2H2 + O2 → 2H2O (steam) = 2 : 1 : 2.<br>
+<b>Avogadro's law:</b> equal volumes of gases (same T, P) have equal numbers of molecules.</p>
+${F("n = m ÷ M","Number of moles",[["n","number of moles (mol)"],["m","given mass (g)"],["M","molar mass (g/mol), e.g. CO2 = 12 + 2×16 = 44"]])}
+${F("N = n × N<sub>A</sub>","Number of particles",[["N","number of atoms / molecules"],["n","number of moles"],["N<sub>A</sub>","Avogadro's number = 6.022 × 10²³"]])}
+${F("V = n × 22.4 L","Volume of a gas at STP",[["V","volume of gas (litres = dm³)"],["n","number of moles"],["22.4 L","molar volume = 22.4 L (22,400 cm³) of any gas"],["STP","0 °C (273 K) and 1 atm (760 mm Hg)"]])}
+${F("M = 2 × VD","Molar mass from vapour density",[["M","molar mass (relative molecular mass)"],["VD","vapour density = mass of gas ÷ mass of same volume of H2"]])}
+${F("% = (mass of element ÷ M) × 100","Percentage composition",[["mass of element","total mass of that element in 1 mole (atomic mass × number of atoms)"],["M","molar mass of the compound"],["Example","N in NH4NO3 = 28 ÷ 80 × 100 = 35%"]])}
+${F("Molecular formula = (EF)ₙ","n = M ÷ empirical formula mass",[["EF","empirical formula (simplest ratio)"],["M","molar mass (often = 2 × VD)"],["n","whole number multiplier"]])}
+<h3>Empirical formula steps</h3>
+<ol><li>Write % of each element.</li><li>Divide each by its atomic mass.</li><li>Divide all by the smallest answer.</li><li>Round (if 1.5, multiply all by 2). That's the EF.</li><li>Find n = M ÷ EF mass, then multiply.</li></ol>
+<div class="tip"><b>Example:</b> C 40%, H 6.67%, O 53.3%, VD 30.<br>C 40÷12 = 3.33 → 1; H 6.67÷1 = 6.67 → 2; O 53.3÷16 = 3.33 → 1.<br>EF = CH2O (mass 30). M = 2 × 30 = 60, n = 2 → <b>C2H4O2</b>.</div>
+<h3>Volume (Gay-Lussac) sums</h3>
+<div class="tip">2C2H6 + 7O2 → 4CO2 + 6H2O. For 100 cm³ C2H6: O2 = 100 × 7/2 = <b>350 cm³</b>, CO2 = 100 × 4/2 = <b>200 cm³</b>. Steam counts as gas only if the question says so.</div>
+<p><b>Atomic masses:</b> H 1, C 12, N 14, O 16, Na 23, Mg 24, Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5, Zn 65, Pb 207.</p>
+<div class="tip">Show every step with units: you get step marks even if the final answer is wrong. The 2025 examiners' report says most marks were lost on wrong formulas and careless arithmetic, so recheck.</div>`},
+
+{t:"Ch 5 · Electrolysis",b:`
+<div class="tip"><b>Cathode = negative = reduction (gain e⁻)</b>. <b>Anode = positive = oxidation (loss e⁻)</b>. Cations → cathode, anions → anode.</div>
+<ul><li><b>Strong electrolytes</b> (only ions): NaCl, HCl, H2SO4, NaOH. <b>Weak</b> (ions + molecules): acetic acid, NH4OH, H2CO3. <b>Non</b> (only molecules): sugar, alcohol, CCl4.</li>
+<li>Anode: OH⁻ discharged in preference to SO4²⁻ and NO3⁻ (these are almost never discharged).</li>
+<li>Cathode: less reactive metal ion first (Cu2+ before H+ before Na+).</li>
+<li>Use <b>direct current (DC)</b>.</li></ul>
+${T(["Electrolysis of","Electrodes","Cathode","Anode","Note"],[["Molten PbBr2","Graphite (silica crucible)","Pb (silvery grey): Pb2+ + 2e⁻ → Pb","Br2 reddish-brown vapours: 2Br⁻ − 2e⁻ → Br2","Must be molten: solid has no free ions"],["Acidified water","Platinum","H2: 2H+ + 2e⁻ → H2","O2: 4OH⁻ − 4e⁻ → 2H2O + O2","H2 : O2 = 2 : 1"],["CuSO4","Platinum","Cu deposited (reddish brown)","O2","Blue fades; solution becomes acidic"],["CuSO4","Copper","Cu deposited: Cu2+ + 2e⁻ → Cu","Cu anode dissolves: Cu − 2e⁻ → Cu2+","Blue stays the same"]])}
+<h3>Electroplating</h3>
+<ul><li>Article = <b>cathode</b>; plating metal = <b>anode</b>.</li><li>Electrolyte = salt of plating metal. Nickel: NiSO4. Silver: sodium argentocyanide Na[Ag(CN)2] (gives a slow, even deposit).</li><li>Low current for a long time = smooth, firm coat.</li></ul>
+<p><b>Refining copper:</b> impure Cu = anode, pure Cu = cathode, CuSO4 + dil. H2SO4. Impurities collect as anode mud.</p>`},
+
+{t:"Ch 6 · Metallurgy (aluminium + alloys)",b:`
+<ul><li><b>Ore:</b> mineral from which metal is extracted profitably. All ores are minerals, not all minerals are ores.</li>
+<li>Ores of Al: <b>Bauxite</b> Al2O3·2H2O, cryolite Na3AlF6. Iron: haematite Fe2O3. Zinc: zinc blende ZnS, calamine ZnCO3.</li>
+<li><b>Concentration:</b> hydraulic (gravity) washing for heavy oxide ores; <b>magnetic separation</b> for magnetic ores like haematite (asked 2025); <b>froth flotation</b> for sulphide ores (zinc blende).</li>
+<li><b>Roasting:</b> sulphide ore in excess air (gives SO2). <b>Calcination:</b> carbonate ore without air (gives CO2).</li>
+<li><b>Reduction:</b> oxides of less reactive metals (ZnO, PbO, CuO, Fe2O3) by C, CO or H2. Very reactive metals (K, Na, Ca, Mg, Al) only by electrolysis.</li></ul>
+<h3>Baeyer's process (purifying bauxite)</h3>
+<ul><li>Al2O3·2H2O + 2NaOH → 2NaAlO2 + 3H2O</li><li>NaAlO2 + 2H2O → NaOH + Al(OH)3↓</li><li>2Al(OH)3 → Al2O3 + 3H2O (heat, 1000 °C)</li></ul>
+<h3>Hall–Héroult process</h3>
+<ul><li>Alumina in molten <b>cryolite</b> + <b>fluorspar</b> (CaF2). Cathode: carbon lining of steel tank. Anode: thick graphite rods. ~950 °C.</li>
+<li>Cathode: Al3+ + 3e⁻ → Al. Anode: 2O²⁻ − 4e⁻ → O2.</li></ul>
+${T(["Why…","Answer"],[["Cryolite added?","Lowers fusion temperature (to ~950 °C), increases conductivity"],["Fluorspar added?","Increases fluidity of the electrolyte"],["Powdered coke on top?","Reduces heat loss, stops anode burning"],["Anodes replaced?","O2 formed at the anode burns graphite to CO2"],["Al not made by carbon reduction?","Al is too reactive: more affinity for oxygen than carbon"]])}
+<h3>Alloys</h3>
+${T(["Alloy","Made of","Use"],[["Duralumin","Al, Cu, Mg, Mn","Aircraft bodies"],["Brass","Cu, Zn","Utensils, decorative items"],["Bronze","Cu, Sn (+ a little Zn)","Statues, medals, coins"],["Solder / fuse metal","Pb, Sn","Joining wires / electric fuses (low melting point)"],["Stainless steel","Fe, Cr, Ni, C","Utensils, surgical tools (does not rust)"]])}`},
+
+{t:"Ch 7 · HCl, NH3, HNO3, H2SO4",b:`
+<h3>Hydrogen chloride</h3>
+<ul><li><b>Prep:</b> NaCl + H2SO4 (conc.) → NaHSO4 + HCl (below 200 °C)</li>
+<li>Dried by conc. H2SO4. Collected by upward displacement of air (heavier). Not over water (highly soluble).</li>
+<li><b>Test:</b> NH3 rod → dense white fumes (NH4Cl). AgNO3 → white ppt (AgCl), insoluble in HNO3, soluble in NH4OH.</li>
+<li>Pb(NO3)2 + 2HCl → PbCl2↓ (white, soluble in hot water) + 2HNO3.</li>
+<li>Fountain experiment shows high solubility (blue litmus water turns red). Inverted funnel stops back-suction.</li>
+<li>Aqua regia = 3 HCl : 1 HNO3 (dissolves gold, platinum).</li></ul>
+<h3>Ammonia</h3>
+<ul><li><b>Prep:</b> 2NH4Cl + Ca(OH)2 → CaCl2 + 2H2O + 2NH3</li>
+<li>Dried by <b>quicklime (CaO)</b> only. Collected by downward displacement of air (lighter).</li>
+<li><b>Haber:</b> N2 + 3H2 ⇌ 2NH3 + heat; iron catalyst, Mo promoter, 450–500 °C, 200–900 atm.</li>
+<li>3CuO + 2NH3 → 3Cu + 3H2O + N2 (black → reddish brown).</li>
+<li>Burns in O2 with a yellowish-green flame: 4NH3 + 3O2 → 2N2 + 6H2O.</li>
+<li>With Cl2 (excess NH3): 8NH3 + 3Cl2 → 6NH4Cl + N2 (white fumes).</li>
+<li><b>Test:</b> moist red litmus → blue; dense white fumes with HCl.</li></ul>
+<h3>Nitric acid</h3>
+<ul><li><b>Prep:</b> KNO3 + H2SO4 (conc.) → KHSO4 + HNO3 (below 200 °C), <b>all-glass apparatus</b> (vapours corrode rubber/cork).</li>
+<li><b>Ostwald (equations with conditions):</b> 4NH3 + 5O2 → 4NO + 6H2O (Pt, 800 °C) → 2NO + O2 → 2NO2 → 4NO2 + 2H2O + O2 → 4HNO3.</li>
+<li>Yellow colour = dissolved NO2: 4HNO3 → 4NO2 + 2H2O + O2. Remove by bubbling dry air.</li>
+<li>Cu + 4HNO3 (conc.) → Cu(NO3)2 + 2NO2 + 2H2O (reddish-brown gas, blue solution)</li>
+<li>3Cu + 8HNO3 (dil.) → 3Cu(NO3)2 + 2NO + 4H2O (colourless gas, turns brown in air)</li>
+<li>C + 4HNO3 → CO2 + 4NO2 + 2H2O · S + 6HNO3 → H2SO4 + 6NO2 + 2H2O</li></ul>
+<h3>Sulphuric acid</h3>
+<ul><li><b>Contact (equations with conditions):</b> S + O2 → SO2 · 2SO2 + O2 ⇌ 2SO3 (V2O5, 450 °C, 1–2 atm) · SO3 + H2SO4 → H2S2O7 (oleum) · H2S2O7 + H2O → 2H2SO4.</li>
+<li>SO3 not put in water directly: forms a dense acid fog that does not condense easily (2025 assertion–reason).</li>
+<li>Always add <b>acid to water</b>.</li></ul>
+${T(["Property","Example"],[["Acid (dibasic)","Forms 2 salts: NaHSO4, Na2SO4. Zn + H2SO4 → ZnSO4 + H2"],["Dehydrating","C12H22O11 → 12C + 11H2O (sugar chars); CuSO4·5H2O blue → white"],["Oxidising","Cu + 2H2SO4 → CuSO4 + SO2 + 2H2O · C + 2H2SO4 → CO2 + 2SO2 + 2H2O"],["Non-volatile","Used to make HCl and HNO3"],["Test (sulphate)","BaCl2 → white ppt BaSO4, insoluble in HCl / HNO3"]])}`},
+
+{t:"Ch 8 · Organic chemistry",b:`
+<ul><li><b>Homologous series:</b> same functional group, each member differs by <b>CH2</b> (14 u).</li>
+<li><b>Isomers:</b> same formula, different structure. Butane has 2, pentane has 3.</li></ul>
+${F("Alkane: C<sub>n</sub>H<sub>2n+2</sub>","single bonds (saturated), e.g. CH4 methane",[["n","number of carbon atoms"],["Check","n = 2 → C2H6 ethane"]])}
+${F("Alkene: C<sub>n</sub>H<sub>2n</sub>","one C=C double bond, e.g. C2H4 ethene",[["n","number of carbon atoms (n ≥ 2)"],["Check","n = 3 → C3H6 propene"]])}
+${F("Alkyne: C<sub>n</sub>H<sub>2n−2</sub>","one C≡C triple bond, e.g. C2H2 ethyne",[["n","number of carbon atoms (n ≥ 2)"],["Check","n = 3 → C3H4 propyne"]])}
+<p><b>Carbons:</b> Meth 1 · Eth 2 · Prop 3 · But 4 · Pent 5</p>
+${T(["Group","Formula","Ending","Example"],[["Alcohol","–OH","-ol","Ethanol C2H5OH"],["Aldehyde","–CHO","-al","Ethanal CH3CHO"],["Ketone","–CO–","-one","Propanone CH3COCH3"],["Carboxylic acid","–COOH","-oic acid","Ethanoic acid CH3COOH"],["Halide","–Cl, –Br","chloro-, bromo-","Chloromethane CH3Cl"]])}
+<p><b>IUPAC:</b> longest chain → number from end nearest branch / double bond / group → branch position + name + chain. CH3–CH(CH3)–CH3 = 2-methylpropane.</p>
+<h3>Preparations</h3>
+<ul><li>Methane: CH3COONa + NaOH → CH4 + Na2CO3 (soda lime, heat)</li>
+<li>Ethene: C2H5OH → C2H4 + H2O (conc. H2SO4, 170 °C: dehydration)</li>
+<li>Ethyne: CaC2 + 2H2O → C2H2 + Ca(OH)2</li></ul>
+<h3>Reactions</h3>
+<ul><li><b>Substitution:</b> CH4 + Cl2 → CH3Cl + HCl (diffused sunlight)</li>
+<li><b>Addition:</b> C2H4 + H2 → C2H6 (Ni, 300 °C); C2H4 + Br2 → C2H4Br2 (1,2-dibromoethane); C2H2 + 2Br2 → C2H2Br4</li>
+<li><b>Unsaturation test:</b> alkenes/alkynes decolourise reddish-brown bromine water (or purple alkaline KMnO4).</li>
+<li><b>Combustion:</b> CH4 + 2O2 → CO2 + 2H2O.</li></ul>
+<h3>Ethanol and acetic acid (short)</h3>
+<ul><li>2C2H5OH + 2Na → 2C2H5ONa + H2 (effervescence)</li>
+<li><b>Esterification:</b> CH3COOH + C2H5OH ⇌ CH3COOC2H5 + H2O (conc. H2SO4): fruity smell. Asked in 2024.</li>
+<li>CH3COOH + NaHCO3 → CH3COONa + H2O + CO2 (brisk effervescence; ethanol gives none)</li>
+<li>Glacial acetic acid: pure acetic acid, freezes at 16.6 °C into ice-like crystals.</li></ul>`},
+
+{t:"Must-know definitions (all chapters)",b:`
+<p class="k">Highlighted words are the <u>keywords</u> examiners give marks for. Write them exactly; the rest can be in your own words.</p>
+<h3>Ch 1 · Periodic table</h3>
+${D([
+["Modern periodic law","The properties of elements are a <u>periodic function of their atomic numbers</u>."],
+["Atomic radius","The distance between the <u>centre of the nucleus</u> and the <u>outermost shell</u> of an atom."],
+["Ionisation potential","The <u>energy required to remove an electron</u> from the <u>outermost shell</u> of an <u>isolated gaseous atom</u> (to form a positive ion)."],
+["Electron affinity","The <u>energy released</u> when an <u>isolated gaseous atom accepts an electron</u> to form a <u>negative ion</u>."],
+["Electronegativity","The <u>tendency of an atom in a molecule to attract the shared pair of electrons</u> towards itself."]])}
+<h3>Ch 2 · Bonding</h3>
+${D([
+["Electrovalent (ionic) bond","A bond formed by the <u>complete transfer of one or more electrons</u> from one atom (metal) to another (non-metal), so that both attain a <u>stable electronic configuration</u>."],
+["Covalent bond","A bond formed by the <u>mutual sharing of one or more pairs of electrons</u> between two atoms, so that both attain a <u>stable electronic configuration</u>."],
+["Coordinate bond","A covalent bond in which the <u>shared pair of electrons is contributed by one atom only</u> but is <u>shared by both</u> atoms."],
+["Polar covalent compound","A covalent compound in which the <u>shared pair is displaced towards the more electronegative atom</u>, giving <u>partial charges</u> (e.g. HCl, H2O)."],
+["Lone pair","A pair of valence electrons <u>not shared</u> with any other atom."],
+["Oxidation / Reduction (electronic)","Oxidation is <u>loss of electrons</u>; reduction is <u>gain of electrons</u>."]])}
+<h3>Ch 3 · Acids, bases, salts</h3>
+${D([
+["Acid","A compound which, when dissolved in water, gives <u>hydronium ions (H3O+) as the only positive ions</u>."],
+["Base","A compound which <u>reacts with an acid to give salt and water only</u>."],
+["Alkali","A <u>base that is soluble in water</u> and gives <u>hydroxide ions (OH−) as the only negative ions</u>."],
+["Basicity","The <u>number of hydronium ions</u> produced by the <u>ionisation of one molecule of an acid</u> in aqueous solution."],
+["Acidity of a base","The <u>number of hydroxyl ions</u> produced by <u>one molecule of a base</u> in aqueous solution."],
+["Salt","A compound formed by the <u>partial or complete replacement of the replaceable hydrogen</u> of an acid by a <u>metal or ammonium ion</u>."],
+["Normal salt / Acid salt","Normal: <u>all</u> replaceable hydrogen is replaced (Na2SO4). Acid: <u>only part</u> is replaced (NaHSO4)."],
+["Neutralisation","The reaction of an <u>acid with a base to form salt and water only</u> (H+ + OH− → H2O)."],
+["Amphoteric oxide","An oxide that <u>reacts with both acids and bases</u> to form <u>salt and water</u> (ZnO, Al2O3, PbO)."]])}
+<h3>Ch 4 · Mole concept</h3>
+${D([
+["Gay-Lussac's law","When gases react, they do so in volumes that bear a <u>simple whole-number ratio</u> to one another and to the volumes of the gaseous products, all measured at the <u>same temperature and pressure</u>."],
+["Avogadro's law","<u>Equal volumes of all gases</u>, under the <u>same conditions of temperature and pressure</u>, contain the <u>same number of molecules</u>."],
+["Mole","The amount of substance containing <u>6.022 × 10²³ particles</u> (atoms, molecules or ions), i.e. as many as there are atoms in <u>12 g of carbon-12</u>."],
+["Molar volume","The volume occupied by <u>one mole of any gas at STP</u> = <u>22.4 litres</u>."],
+["Vapour density","The <u>ratio of the mass of a certain volume of a gas to the mass of the same volume of hydrogen</u>, under the same temperature and pressure."],
+["Empirical formula","The formula showing the <u>simplest whole-number ratio</u> of atoms of each element in a compound."],
+["Molecular formula","The formula showing the <u>actual number of atoms</u> of each element in one molecule."]])}
+<h3>Ch 5 · Electrolysis</h3>
+${D([
+["Electrolysis","The <u>decomposition of an electrolyte</u> in the <u>molten state or aqueous solution</u> by the passage of <u>direct electric current</u>, with <u>discharge of ions</u> as neutral atoms at the electrodes."],
+["Electrolyte","A compound which, in the <u>molten state or aqueous solution</u>, <u>conducts electricity</u> and is <u>decomposed</u> by it."],
+["Non-electrolyte","A compound which <u>does not conduct electricity</u> in molten or aqueous state, as it has <u>only molecules and no free ions</u> (e.g. sugar)."],
+["Strong / weak electrolyte","Strong: <u>completely ionised</u> in solution (only ions). Weak: <u>partially ionised</u> (ions and molecules both present)."],
+["Electroplating","Depositing a <u>thin layer of a superior metal</u> on a <u>baser metal</u> by electrolysis, to <u>prevent corrosion</u> or for decoration."],
+["Electrorefining","Purifying an <u>impure metal by electrolysis</u>, using the impure metal as the <u>anode</u> and pure metal as the <u>cathode</u>."]])}
+<h3>Ch 6 · Metallurgy</h3>
+${D([
+["Mineral","A <u>naturally occurring compound of a metal</u> found in the earth's crust."],
+["Ore","A mineral from which a metal can be <u>extracted conveniently and profitably</u>."],
+["Gangue (matrix)","The <u>earthy or rocky impurities</u> present in an ore."],
+["Roasting","Heating a <u>sulphide ore</u> in <u>excess of air</u>, below its melting point."],
+["Calcination","Heating a <u>carbonate or hydrated ore</u> in the <u>absence or limited supply of air</u>, below its melting point."],
+["Alloy","A <u>homogeneous mixture</u> of <u>two or more metals</u>, or a metal and a non-metal."]])}
+<h3>Ch 8 · Organic</h3>
+${D([
+["Hydrocarbon","An organic compound containing <u>only carbon and hydrogen</u>."],
+["Catenation","The property of carbon atoms to <u>link with one another</u> to form <u>long chains or rings</u>."],
+["Homologous series","A group of organic compounds with the <u>same functional group</u> and <u>similar chemical properties</u>, in which successive members <u>differ by a CH2 group</u>."],
+["Isomerism","Compounds having the <u>same molecular formula</u> but <u>different structural formulae</u>."],
+["Functional group","An <u>atom or group of atoms</u> that <u>determines the chemical properties</u> of an organic compound."],
+["Saturated hydrocarbon","Hydrocarbon with only <u>single bonds</u> between carbon atoms (alkanes)."],
+["Unsaturated hydrocarbon","Hydrocarbon with at least one <u>double or triple bond</u> between carbon atoms."],
+["Substitution / Addition","Substitution: an atom is <u>replaced</u> by another (alkanes). Addition: atoms are <u>added across a double or triple bond</u> (alkenes, alkynes)."]])}`},
+
+{t:"Differences + distinguishing tests",b:`
+<p class="k">Write differences as a table with 2–3 points. For "distinguish by a test", always name the <u>reagent</u> and what you <u>see</u> in both.</p>
+<h3>Differences</h3>
+${T(["Basis","A","B"],[
+["<b>Ionic vs covalent compound</b>","Ionic","Covalent"],["Formation","Transfer of electrons","Sharing of electrons"],["Melting/boiling point","High","Low"],["Conductivity","Conducts when molten / in solution","Does not conduct"],["Solubility","Soluble in water","Soluble in organic solvents"],
+["<b>Roasting vs calcination</b>","Roasting","Calcination"],["Ore used","Sulphide ore","Carbonate / hydrated ore"],["Air","Excess air","Absence / limited air"],["Gas given off","SO2","CO2 / water vapour"],
+["<b>Mineral vs ore</b>","Mineral","Ore"],["Meaning","Any natural compound of a metal","Mineral from which metal is extracted profitably"],["Rule","All minerals are not ores","All ores are minerals"],
+["<b>Strong vs weak electrolyte</b>","Strong","Weak"],["Ionisation","Completely ionised","Partially ionised"],["Particles","Only ions","Ions and molecules"],["Example","NaCl, HCl, NaOH","CH3COOH, NH4OH"],
+["<b>Dissociation vs ionisation</b>","Dissociation","Ionisation"],["Compound","Ionic (ions already present)","Polar covalent (ions formed in water)"],["Example","NaCl → Na+ + Cl−","HCl + H2O → H3O+ + Cl−"],
+["<b>Electrolytic vs metallic conduction</b>","Electrolytic","Metallic"],["Carried by","Ions","Electrons"],["Chemical change","Yes, substance decomposes","No chemical change"],
+["<b>Cathode vs anode</b>","Cathode","Anode"],["Charge","Negative","Positive"],["Reaction","Reduction (gain of e⁻)","Oxidation (loss of e⁻)"],["Attracts","Cations","Anions"],
+["<b>Drying vs dehydrating agent</b>","Drying agent","Dehydrating agent"],["Removes","Moisture (free water)","Chemically combined H and O as water"],["Example","Conc. H2SO4 drying HCl gas","Conc. H2SO4 charring sugar"],
+["<b>Saturated vs unsaturated</b>","Saturated","Unsaturated"],["Bonds","Only single C–C","Double or triple bond"],["Reaction type","Substitution","Addition"],["Bromine water","Not decolourised","Decolourised"],
+["<b>Empirical vs molecular formula</b>","Empirical","Molecular"],["Shows","Simplest ratio of atoms","Actual number of atoms"],["Example (glucose)","CH2O","C6H12O6"],
+["<b>Ionisation potential vs electron affinity</b>","Ionisation potential","Electron affinity"],["Process","Electron removed","Electron added"],["Energy","Absorbed","Released"],["Ion formed","Positive ion","Negative ion"]])}
+<h3>Distinguish by a chemical test (very common)</h3>
+${T(["Pair","Add","What you see"],[
+["Dil. HCl vs dil. HNO3","AgNO3 solution","HCl: white ppt (AgCl). HNO3: no ppt"],
+["Dil. H2SO4 vs dil. HCl","BaCl2 solution","H2SO4: white ppt (BaSO4). HCl: no ppt"],
+["Na2SO4 vs NaCl","BaCl2 solution","Na2SO4: white ppt. NaCl: no ppt"],
+["NH4Cl vs NaCl","NaOH and heat","NH4Cl: ammonia gas (pungent smell, red litmus → blue). NaCl: no gas"],
+["FeSO4 vs Fe2(SO4)3","NaOH solution","FeSO4: dirty green ppt. Fe2(SO4)3: reddish-brown ppt"],
+["Zn(NO3)2 vs Pb(NO3)2","Excess NH4OH","Zn: white ppt dissolves. Pb: white ppt stays"],
+["CaCl2 vs ZnCl2","NH4OH solution","ZnCl2: white gelatinous ppt. CaCl2: no ppt"],
+["CuSO4 vs ZnSO4","Excess NH4OH","CuSO4: deep inky-blue solution. ZnSO4: colourless solution"],
+["Na2SO3 vs Na2CO3","Dil. H2SO4, pass gas into acidified K2Cr2O7 (or KMnO4)","Na2SO3: SO2 turns orange → green (pink KMnO4 → colourless). Na2CO3: CO2, no change. Both turn lime water milky!"],
+["SO2 vs CO2 gas","Acidified K2Cr2O7","SO2: orange → green. CO2: no change"],
+["Ethane vs ethene","Bromine water","Ethene: reddish-brown colour disappears. Ethane: no change"],
+["Ethanol vs acetic acid","NaHCO3 solution","Acetic acid: brisk effervescence (CO2). Ethanol: no effervescence"],
+["Conc. HNO3 vs dil. HNO3","Copper turnings","Conc.: reddish-brown NO2. Dil.: colourless NO (turns brown in air)"],
+["Conc. H2SO4 vs dil. H2SO4","Sugar","Conc.: sugar chars black. Dil.: no charring"]])}`},
+
+{t:"Give reasons (most asked, 2024–2026)",b:`
+<p class="k">Answer in one line with the <u>key reason</u>. These come up almost every year.</p>
+${T(["Why…","Reason"],[
+["Ionic compounds conduct when molten but not when solid","Ions are <b>free to move</b> only in molten state / solution"],
+["Noble gases are unreactive","<b>Outermost shell completely filled</b> (stable configuration)"],
+["Atomic size decreases across a period","<b>Nuclear charge increases</b>, pulling electrons closer"],
+["Ammonia is collected by downward displacement of air","It is <b>lighter than air</b> (and highly soluble in water)"],
+["HCl is collected by upward displacement of air","It is <b>heavier than air</b> and highly soluble in water"],
+["NH3 is not dried by conc. H2SO4, P2O5 or CaCl2","NH3 is basic and <b>reacts with</b> them"],
+["Conc. HNO3 appears yellow","Dissolved <b>NO2</b> from its decomposition"],
+["Nitric acid is prepared in all-glass apparatus","Its vapours <b>corrode rubber and cork</b>"],
+["Temperature kept below 200 °C in HCl / HNO3 prep","Higher temperature wastes fuel, damages glass and HNO3 decomposes"],
+["SO3 is dissolved in conc. H2SO4, not water","With water it forms a <b>dense fog</b> of acid that does not condense easily"],
+["Conc. H2SO4 is used to make HCl and HNO3","It is <b>non-volatile</b> (high boiling point)"],
+["PbBr2 must be molten for electrolysis","Solid PbBr2 has <b>no free ions</b>"],
+["Copper electrodes keep CuSO4 blue","Cu anode dissolves, <b>replacing the Cu2+ ions</b> deposited at the cathode"],
+["Silver plating uses Na[Ag(CN)2], not AgNO3","Gives a <b>slow, uniform deposit</b> that sticks well"],
+["Article to be plated is the cathode","Metal ions <b>gain electrons at the cathode</b> and deposit there"],
+["Graphite anodes are replaced in Hall–Héroult","O2 at anode <b>burns graphite to CO2</b>"],
+["Al is used for cooking vessels / aircraft","Light, good conductor of heat, resists corrosion (oxide layer)"],
+["Alkenes are more reactive than alkanes","They have a <b>double bond</b> and undergo addition"],
+["Ethene decolourises bromine water, ethane doesn't","Ethene is <b>unsaturated</b>; Br2 adds across the double bond"]])}`},
+
+{t:"State observations (most asked)",b:`
+<p class="k">Always write the <u>colour</u> and what you <u>see</u> (ppt, gas, fumes, effervescence).</p>
+${T(["When…","You observe"],[
+["Excess NH4OH added to CuSO4 solution","Pale blue ppt, then dissolves to a <b>deep inky-blue solution</b>"],
+["NaOH added to FeSO4 / FeCl3","<b>Dirty green</b> ppt / <b>reddish-brown</b> ppt"],
+["Excess NaOH added to ZnSO4","White gelatinous ppt <b>dissolves</b> to a colourless solution"],
+["Glass rod dipped in conc. HCl held near NH3","<b>Dense white fumes</b> of NH4Cl"],
+["AgNO3 added to dil. HCl","<b>White ppt</b> of AgCl"],
+["BaCl2 added to dil. H2SO4 / sodium sulphate","<b>White ppt</b> of BaSO4"],
+["NH3 passed over heated CuO","Black CuO turns <b>reddish brown</b> (Cu); water droplets form"],
+["Copper added to conc. HNO3","<b>Reddish-brown gas</b> (NO2); solution turns blue"],
+["Conc. H2SO4 added to sugar","Sugar <b>chars</b> to a black, spongy mass"],
+["Conc. H2SO4 added to blue CuSO4·5H2O","Blue crystals turn <b>white</b>"],
+["SO2 passed through acidified K2Cr2O7 / KMnO4","Orange → <b>green</b> / pink-purple → <b>colourless</b>"],
+["CO2 or SO2 passed through lime water","Lime water turns <b>milky</b> (both gases do this)"],
+["Electrolysis of molten PbBr2","<b>Silvery grey</b> Pb at cathode, <b>reddish-brown</b> Br2 vapours at anode"],
+["Electrolysis of CuSO4 with Pt electrodes","<b>Reddish-brown</b> Cu on cathode, gas bubbles at anode, <b>blue colour fades</b>"],
+["Ethene passed through bromine water","<b>Reddish-brown</b> colour disappears"],
+["Acetic acid added to NaHCO3","<b>Brisk effervescence</b> (CO2)"],
+["Zn added to dil. H2SO4","Effervescence; gas burns with a <b>pop</b> sound (H2)"]])}
+<h3>Gas tests</h3>
+${T(["Gas","Test"],[["H2","Burns with a pop sound"],["O2","Rekindles a glowing splinter"],["CO2","Lime water milky; no effect on K2Cr2O7"],["SO2","Smell of burning sulphur; K2Cr2O7 orange → green"],["NH3","Pungent; moist red litmus → blue; white fumes with HCl"],["HCl","White fumes with NH3; AgNO3 white ppt"],["Cl2","Greenish yellow; moist starch-iodide paper → blue-black"],["NO2","Reddish brown, moist blue litmus → red"],["H2S","Rotten-egg smell; lead acetate paper → black"]])}`},
+
+{t:"Exam-hall tips",b:`
+<ol><li>Do Section A first.</li><li>Never leave an MCQ blank: no negative marking.</li><li>Assertion–reason: first decide if A is true, then if R is true, then if R <b>explains</b> A.</li><li>Always write the colour in observations.</li><li>Balance every equation and write conditions (catalyst, temperature) over the arrow.</li><li>Numericals: formula → numbers → units.</li><li>Keep 10 minutes to check.</li></ol>`}
+];
+document.getElementById('rev').innerHTML=chapters.map(c=>`<details${c.open?' open':''}><summary>${c.t}</summary><div class="body">${c.b}</div></details>`).join('');
+
+// assertion–reason options (ICSE format)
+const AR=["Both A and R are true, and R is the correct explanation of A","Both A and R are true, but R is not the correct explanation of A","A is true, but R is false","A is false, but R is true"];
+// quiz: [level, question, options, correct index, why]
+const Q=[
+["Basic","Across a period from left to right, atomic size:",["increases","decreases","stays the same","first increases, then decreases"],1,"Nuclear charge increases and pulls the electrons closer."],
+["Basic","The most electronegative element is:",["Oxygen","Chlorine","Fluorine","Nitrogen"],2,"Fluorine is small and has 7 valence electrons, so it pulls shared electrons hardest."],
+["Basic","Noble gases do not react easily because:",["they are very small","they have high electron affinity","they have low ionisation potential","their outermost shell is completely filled"],3,"A full outer shell is already stable (2024 board question)."],
+["Basic","The bond in sodium chloride is:",["covalent","coordinate","electrovalent (ionic)","metallic"],2,"Na transfers 1 electron to Cl."],
+["Basic","Number of lone pairs on nitrogen in NH3:",["0","1","2","3"],1,"N has 5 valence electrons: 3 are shared with H, 2 form one lone pair."],
+["Basic","Basicity of acetic acid (CH3COOH):",["1","2","3","4"],0,"Only the H of –COOH is replaceable, so it gives one H3O+ per molecule."],
+["Basic","A solution with pH 2 is:",["strongly acidic","weakly acidic","neutral","strongly alkaline"],0,"The lower the pH below 7, the stronger the acid."],
+["Basic","Barium sulphate is best prepared by:",["titration","precipitation","direct combination","metal + dilute acid"],1,"BaSO4 is insoluble, so it is made by precipitation."],
+["Basic","Fe3+ ions with NaOH give a ppt that is:",["dirty green","white","pale blue","reddish brown"],3,"Fe(OH)3 is reddish brown; dirty green is Fe2+."],
+["Basic","Volume of 1 mole of any gas at STP:",["11.2 L","22.4 L","44.8 L","6.022 L"],1,"This is the molar volume."],
+["Basic","The reaction at the cathode is:",["oxidation","reduction","neutralisation","decomposition"],1,"At the cathode, cations gain electrons."],
+["Basic","In electroplating, the article to be plated is the:",["anode","cathode","electrolyte","salt bridge"],1,"Metal ions gain electrons at the cathode and coat the article."],
+["Basic","Main ore of aluminium:",["haematite","bauxite","zinc blende","calamine"],1,"Bauxite is Al2O3·2H2O."],
+["Basic","Bronze is an alloy of:",["Cu and Zn","Cu and Sn (with a little Zn)","Pb and Sn","Al, Cu, Mg and Mn"],1,"Cu + Zn is brass; Pb + Sn is solder (2024 board question)."],
+["Basic","Gas dried using quicklime (CaO):",["HCl","SO2","NH3","CO2"],2,"NH3 is basic and reacts with acidic drying agents like conc. H2SO4."],
+["Basic","Hydrogen chloride gas is collected by:",["downward displacement of air","upward displacement of air","over water","over mercury only"],1,"HCl is heavier than air and very soluble in water."],
+["Basic","General formula of alkynes:",["CnH2n+2","CnH2n","CnH2n−2","CnH2n+1"],2,"One triple bond removes 4 H compared with an alkane."],
+["Basic","Functional group of a carboxylic acid:",["–OH","–COOH","–CHO","–CO–"],1,"–COOH ends in '-oic acid', e.g. ethanoic acid."],
+["Basic","Ethanol + acetic acid (conc. H2SO4) → ester + water. This reaction is:",["addition","substitution","esterification","dehydration"],2,"An acid and an alcohol form a fruity-smelling ester (2024 board question)."],
+["Basic","A gas turns lime water milky AND acidified K2Cr2O7 green. It is:",["CO2","SO2","NH3","H2"],1,"Both CO2 and SO2 turn lime water milky; only SO2 turns dichromate green."],
+["Medium","Element with the highest electron affinity:",["F","Cl","Br","I"],1,"Cl beats F: F is so small that the added electron is repelled."],
+["Medium","A coordinate bond is present in:",["NH3","NH4+","CH4","H2O"],1,"N donates its lone pair to H+."],
+["Medium","Which is a polar covalent compound?",["H2","Cl2","CH4","HCl"],3,"Cl is more electronegative than H, so the shared pair shifts towards Cl."],
+["Medium","Which hydroxide is amphoteric?",["Fe(OH)3","Ca(OH)2","Al(OH)3","Cu(OH)2"],2,"Al(OH)3 reacts with both acids and NaOH (2024 board question)."],
+["Medium","Deep inky-blue solution with excess NH4OH. The ion is:",["Fe2+","Zn2+","Cu2+","Pb2+"],2,"Cu(OH)2 dissolves in excess NH4OH, giving a deep blue solution."],
+["Medium","Which is an acid salt?",["Na2SO4","NaHSO4","NaCl","K2CO3"],1,"It still has a replaceable H."],
+["Medium","Vapour density of a gas is 22. Its molar mass is:",["11","22","44","88"],2,"M = 2 × VD = 44."],
+["Medium","Number of moles in 4.4 g of CO2:",["0.01","0.1","1","10"],1,"4.4 ÷ 44 = 0.1"],
+["Medium","CuSO4 electrolysed with copper electrodes. The blue colour:",["fades","deepens","stays the same","turns green"],2,"The Cu anode dissolves, replacing the Cu2+ ions deposited at the cathode."],
+["Medium","Assertion (A): PbBr2 is electrolysed in the molten state.<br>Reason (R): Solid PbBr2 has no free ions.",AR,0,"Ions can move only when PbBr2 is molten, so R explains A."],
+["Medium","Cryolite is added to alumina to:",["increase the melting point","lower the fusion temperature and increase conductivity","purify the alumina","protect the cathode"],1,"Without it alumina melts above 2000 °C."],
+["Medium","Which ore is concentrated by magnetic separation?",["bauxite","zinc blende","haematite","cryolite"],2,"Haematite is magnetic; zinc blende uses froth flotation (2025 board question)."],
+["Medium","Nitric acid is prepared in an all-glass apparatus because:",["glass is cheap","it is a weak acid","its vapours corrode rubber and cork","it is colourless"],2,"HNO3 vapours attack rubber and cork."],
+["Medium","Assertion (A): SO3 is absorbed in conc. H2SO4, not in water.<br>Reason (R): SO3 with water forms a dense acid fog that does not condense easily.",AR,0,"The fog is why water is avoided, so R explains A (2025 board question)."],
+["Medium","Catalyst in the Contact process:",["iron","platinum","V2O5","nickel"],2,"Iron is for Haber; platinum for Ostwald."],
+["Medium","Number of isomers of pentane (C5H12):",["2","3","4","5"],1,"n-pentane, 2-methylbutane and 2,2-dimethylpropane."],
+["Medium","Sugar turning black with conc. H2SO4 shows that the acid is:",["an oxidising agent","a dehydrating agent","a reducing agent","non-volatile"],1,"It removes H and O from sugar as water."],
+["Medium","Copper with dilute HNO3 gives:",["NO2","NO","H2","N2O"],1,"Dilute acid gives colourless NO; concentrated gives brown NO2."],
+["Hard","A hydrocarbon has C = 85.7%, H = 14.3%. Empirical formula:",["CH","CH2","CH3","CH4"],1,"C: 85.7 ÷ 12 = 7.14; H: 14.3 ÷ 1 = 14.3; ratio 1 : 2"],
+["Hard","EF = CH2O and vapour density = 90. Molecular formula:",["C2H4O2","C3H6O3","C6H12O6","C4H8O4"],2,"M = 2 × 90 = 180; EF mass 30; n = 6"],
+["Hard","A hydrocarbon has vapour density 22. Its molecular formula is:",["C2H6","C3H6","C3H8","C4H10"],2,"M = 44; C3H8 = 36 + 8 = 44 (2025 board question)."],
+["Hard","% of nitrogen in NH4NO3 (N 14, H 1, O 16):",["17.5%","28%","35%","46.6%"],2,"28 ÷ 80 × 100 = 35%"],
+["Hard","2C2H6 + 7O2 → 4CO2 + 6H2O. Volume of CO2 from 100 cm³ of ethane:",["100 cm³","200 cm³","350 cm³","400 cm³"],1,"C2H6 : CO2 = 2 : 4, so 100 × 2 = 200 cm³ (Gay-Lussac)."],
+["Hard","Mass of 11.2 L of NH3 at STP:",["17 g","8.5 g","34 g","4.25 g"],1,"11.2 ÷ 22.4 = 0.5 mol × 17 g = 8.5 g"],
+["Hard","Electronic configuration 2, 8, 8, 2 is in:",["Period 2, Group 8","Period 4, Group 2","Period 3, Group 2","Period 2, Group 4"],1,"4 shells → Period 4; 2 valence electrons → Group 2."],
+["Hard","A (2, 8, 2) combines with B (2, 8, 7). Compound:",["AB, covalent","A2B, ionic","AB2, ionic","AB2, covalent"],2,"A loses 2 e⁻; each of two B atoms gains 1 e⁻."],
+["Hard","Assertion (A): Aluminium is not extracted by reducing Al2O3 with carbon.<br>Reason (R): Aluminium has a greater affinity for oxygen than carbon.",AR,0,"Carbon cannot pull O away from Al, so R explains A."],
+["Hard","Assertion (A): Ammonia is collected by downward displacement of air.<br>Reason (R): Ammonia is highly soluble in water.",AR,1,"Both true, but the method is chosen because NH3 is lighter than air."],
+["Hard","Best reagent to distinguish Zn(NO3)2 and Pb(NO3)2:",["excess NaOH","excess NH4OH","water","dilute HCl only"],1,"Zn ppt dissolves in excess NH4OH, Pb ppt doesn't; both dissolve in NaOH."],
+["Hard","IUPAC name of CH3–CH(CH3)–CH2–CH3:",["pentane","2-methylbutane","3-methylbutane","2-methylpropane"],1,"Longest chain 4 C, methyl on C2 (number from the nearer end)."]
+];
+const L="abcd";
+let ans={},level="all";
+const qs=document.getElementById('qs');
+qs.innerHTML=Q.map((q,i)=>`<div class="q" data-i="${i}" data-l="${q[0]}"><div class="n">Q${i+1} · ${q[0]}</div><div class="t">${q[1]}</div>${q[2].map((o,j)=>`<button class="opt" data-j="${j}">(${L[j]}) ${o}</button>`).join('')}<div class="why" hidden></div></div>`).join('');
+const score=()=>{const ids=Object.keys(ans);const c=ids.filter(i=>ans[i]===Q[i][3]).length;
+document.getElementById('score').textContent=`${c} / ${ids.length} correct`;
+const d=document.getElementById('done');
+if(ids.length===Q.length){d.hidden=false;d.textContent=`Finished: ${c} / ${Q.length}. ${c>=35?'Great, you are ready!':c>=25?'Good. Re-read the chapters you got wrong.':'Re-read the tables, then tap Restart.'}`}else d.hidden=true};
+qs.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const card=b.closest('.q');const i=+card.dataset.i;if(i in ans)return;
+const j=+b.dataset.j;ans[i]=j;const q=Q[i];
+card.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(k===q[3])x.classList.add('ok');else if(k===j)x.classList.add('bad')});
+const w=card.querySelector('.why');w.hidden=false;w.textContent=(j===q[3]?'Correct! ':`Wrong. Answer: (${L[q[3]]}) ${q[2][q[3]]}. `)+q[4];score()});
+document.getElementById('reset').onclick=()=>{ans={};qs.querySelectorAll('.opt').forEach(x=>{x.disabled=false;x.className='opt'});qs.querySelectorAll('.why').forEach(w=>w.hidden=true);score();window.scrollTo(0,0)};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{level=c.dataset.l;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));qs.querySelectorAll('.q').forEach(q=>q.hidden=level!=='all'&&q.dataset.l!==level)});
+const show=h=>{const quiz=h==='quiz';document.getElementById('rev').hidden=quiz;document.getElementById('quiz').hidden=!quiz;
+document.getElementById('tRev').classList.toggle('on',!quiz);document.getElementById('tQuiz').classList.toggle('on',quiz)};
+document.getElementById('tRev').onclick=()=>{location.hash='revise';show('revise')};
+document.getElementById('tQuiz').onclick=()=>{location.hash='quiz';show('quiz')};
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));score();
+}
+</script>
